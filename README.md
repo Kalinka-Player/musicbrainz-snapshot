@@ -9,9 +9,11 @@ You don't need to download anything from here by hand: Kalinka Player versions t
 - **Artists:** names, sort names, aliases and area.
 - **Albums and their releases:** titles, credited artists, status, language, date and country.
 - **Tracklists:** titles, positions, lengths, recording artists and recording ids.
+- **Genres:** each album's, ordered by the votes that it and its releases have on MusicBrainz.
+- **Cover flag:** whether a release has a front cover in the [Cover Art Archive](https://coverartarchive.org/). The covers themselves are not included.
 - **Search indexes** over album titles, artist names and aliases.
 
-Genres, tags, ratings and cover art data are left out, because MusicBrainz publishes them under a non-commercial licence. Recordings that are on no release are left out too.
+Other tags, ratings, relationships, labels and barcodes are left out, and so are recordings that are on no release.
 
 ## Files
 
@@ -33,8 +35,12 @@ cat musicbrainz-*.zst | zstd -d -o musicbrainz.db
 sha256sum musicbrainz.db   # compare with "sha256" in the manifest
 ```
 
-## Licence
+## Licence and credit
 
-The data comes only from MusicBrainz's core data, which is [CC0](https://musicbrainz.org/doc/About/Data_License), and this repository is [CC0](LICENSE) as well.
+The data comes from [MusicBrainz](https://musicbrainz.org/), whose community collects and maintains it.
 
-This is not an official MusicBrainz download and is not affiliated with the MetaBrainz Foundation. The original dumps are on the [MusicBrainz download page](https://musicbrainz.org/doc/MusicBrainz_Database/Download). Corrections to the data belong in [MusicBrainz](https://musicbrainz.org/), and reach a later snapshot from there.
+The snapshots and this repository are under the [Creative Commons Attribution-NonCommercial-ShareAlike 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) licence ([full text](LICENSE)). You may use and share them for non-commercial purposes if you credit MusicBrainz and pass on what you make from them under the same licence.
+
+That is the licence of the genres and the cover flag. Everything else is MusicBrainz's core data, which is [CC0](https://musicbrainz.org/doc/About/Data_License), and you can get it without conditions from the [original dumps](https://musicbrainz.org/doc/MusicBrainz_Database/Download). For commercial use, see [MetaBrainz's options](https://metabrainz.org/supporters/account-type).
+
+What was changed: the dumps were reduced to the data listed above and put into another file format. This is not an official MusicBrainz download and is not affiliated with the MetaBrainz Foundation. Corrections to the data belong in [MusicBrainz](https://musicbrainz.org/), and reach a later snapshot from there.
